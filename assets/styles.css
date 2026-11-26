@@ -141,7 +141,7 @@ body.menu-open .menu-overlay li:nth-child(6){transition-delay:.25s}
 .iwt-grid{display:grid;grid-template-columns:1.8fr 1fr;gap:clamp(1.5rem,6vw,6.5rem);align-items:start}
 .iwt-item:nth-child(2){margin-top:0}
 .iwt-media{display:block;overflow:hidden}
-.iwt-media img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform 1.4s var(--ease)}
+.iwt-media img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .8s var(--ease)}
 .iwt-item:nth-child(2) .iwt-media img{aspect-ratio:3/2}
 .iwt-media:hover img{transform:scale(1.05)}
 .iwt-cap{margin-top:1rem}
@@ -155,7 +155,7 @@ body.menu-open .menu-overlay li:nth-child(6){transition-delay:.25s}
   overflow:hidden;transform-origin:50% 0;will-change:transform}
 .stack-card:last-child{margin-bottom:0}
 .stack-card a{display:block;position:absolute;inset:0}
-.stack-card img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.stack-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .stack-card a:hover img{transform:scale(1.04)}
 .stack-card::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(20,21,24,.55) 0%,rgba(20,21,24,.12) 38%,rgba(20,21,24,0) 60%)}
@@ -176,7 +176,7 @@ body.menu-open .menu-overlay li:nth-child(6){transition-delay:.25s}
 .carousel-track::-webkit-scrollbar{display:none}
 .svc-card{scroll-snap-align:start}
 .svc-card .sc-img{display:block;overflow:hidden}
-.svc-card img{width:100%;aspect-ratio:16/9.4;object-fit:cover;transition:transform 1.4s var(--ease)}
+.svc-card img{width:100%;aspect-ratio:16/9.4;object-fit:cover;transition:transform .8s var(--ease)}
 .svc-card .sc-img:hover img{transform:scale(1.05)}
 .svc-card h3{margin-top:1.1rem;font-family:var(--sans);font-size:1.02rem;font-weight:600;letter-spacing:0}
 .svc-card h3 a{display:inline-flex;gap:.45em;align-items:center}
@@ -261,7 +261,7 @@ body.menu-open .menu-overlay li:nth-child(6){transition-delay:.25s}
 .svc-row{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center;scroll-margin-top:6rem}
 .svc-row.rev .svc-row-art{order:2}
 .svc-row-art{overflow:hidden}
-.svc-row-art img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform 1.4s var(--ease)}
+.svc-row-art img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .8s var(--ease)}
 .svc-row-art:hover img{transform:scale(1.05)}
 .svc-row .num{display:block;font-family:var(--serif);font-size:1.1rem;color:var(--accent-d);margin-bottom:.9rem}
 .svc-row h3{font-size:clamp(1.7rem,3vw,2.5rem);margin-bottom:1rem}
@@ -279,7 +279,7 @@ body.menu-open .menu-overlay li:nth-child(6){transition-delay:.25s}
 .steps-grid--light .st-num{color:var(--accent-d)}
 .work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1rem,2.4vw,2rem)}
 .work-tile{overflow:hidden;position:relative}
-.work-tile img{width:100%;height:100%;aspect-ratio:3/2;object-fit:cover;transition:transform 1.4s var(--ease)}
+.work-tile img{width:100%;height:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .8s var(--ease)}
 .work-tile:hover img{transform:scale(1.05)}
 .work-tile.wide{grid-column:span 2}
 .work-tile.wide img{aspect-ratio:21/9}
@@ -307,7 +307,7 @@ body.menu-open .menu-overlay li:nth-child(6){transition-delay:.25s}
 .map{display:block;width:100%;height:440px;border:0;filter:grayscale(.55) contrast(1.02)}
 
 /* ---------- pojawianie przy przewijaniu (stan ukryty nadaje TYLKO JS) ---------- */
-html.js-on .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+html.js-on .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
 html.js-on .reveal.in{opacity:1;transform:none}
 
 /* ---------- licznik dema + pasek mobilny ---------- */
@@ -392,3 +392,9 @@ html.js-on .reveal.in{opacity:1;transform:none}
 .brand--logo img{height:36px;width:auto;flex:none}
 .brand--logo > span{display:flex;flex-direction:column;line-height:1}
 @media (max-width:640px){.brand--logo img{height:28px}}
+
+/* płynność: obrazy bez skoków układu, tło pod obrazem zanim się wczyta */
+img{height:auto}
+.kw-hero__img img,.stack-card img,.work-tile img{height:100%}
+.iwt-media,.stack-card a,.svc-card .sc-img,.svc-row-art,.work-tile,.q-img,.split-art{background:var(--paper-2)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}
